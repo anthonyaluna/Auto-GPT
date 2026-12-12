@@ -112,7 +112,7 @@ jobs:
       - name: Start MinIO service
         uses: ./.github/actions/start-minio
 
-      - if: github.event_name == 'push'
+      - if: github.repository == 'Significant-Gravitas/AutoGPT' && github.event_name == 'push'
         name: Log in to Docker hub
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -165,6 +165,6 @@ jobs:
 
           exit $test_failure
 
-      - if: github.event_name == 'push' && github.ref_name == 'master'
+      - if: github.repository == 'Significant-Gravitas/AutoGPT' && github.event_name == 'push' && github.ref_name == 'master'
         name: Push image to Docker Hub
         run: docker push ${{ env.DEPLOY_IMAGE_NAME }}:${{ env.DEV_IMAGE_TAG }}
